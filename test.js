@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict');const {analyze}=require('./economy');
+const pool=[{name:'A',weight:3,value:10},{name:'B',weight:1,value:30}];
+const a=analyze(pool,12,2);assert.equal(a.expectedValue,15);assert.equal(a.net,3);assert.equal(a.returnRate,1.25);assert.equal(a.totalCost,24);assert.equal(a.rewards[0].p,.75);assert.equal(a.rewards[1].expectedDraws,4);assert.equal(a.rewards[1].atLeastOne,.4375);assert.equal(a.rewards[1].draws95,11);assert.equal(analyze([pool[0]],0,1).rewards[0].atLeastOne,1);assert.equal(analyze(pool,0,1).returnRate,null);assert.throws(()=>analyze([],1,1));assert.throws(()=>analyze([{name:'x',weight:0,value:1}],1,1));assert.throws(()=>analyze(pool,1,1.5));assert.throws(()=>analyze(pool,-1,1));console.log('14 assertions passed');
